@@ -1,0 +1,6 @@
+bin/
+data/*
+!data/.gitkeep
+*.class
+.settings/
+.DS_Store
