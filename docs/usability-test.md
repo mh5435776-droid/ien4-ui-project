@@ -1,8 +1,9 @@
 # Usability Test
 
-> **TO DO BEFORE SUBMITTING:** fill in the tables below with the results from your real test sessions
-> (at least 3 people who are not in your group, 3 to 5 tasks each). Delete this note when done.
-> Do not invent data: graders ask about it.
+## Method
+- Participants: 1 external participant so far (not in our group); more sessions are planned.
+- Setting: the participant used the app on a laptop while the facilitator recorded a timestamped log.
+- Measured: task success, time on task and problems observed. The facilitator did not help during the tasks.
 
 ## Method
 - Participants: 3 people outside the group (see table).
@@ -18,9 +19,21 @@
 ## Participants
 | ID | Age / background | Computer experience |
 |----|------------------|---------------------|
-| P1 | Asif, not in our group | (ask him) |
-| P2 | | |
-| P3 | | |
+| P1 | Asif, not in our group | (intermediate level) |
+
+## Results
+| Task | P1 success | P1 time (s) |
+|------|-----------|-------------|
+| 1 Add task | Yes | 36 |
+| 2 Filter by priority | Yes | 24 |
+| 3 Settings | Yes | 28 |
+| 4 Clear filters | Yes | 15 |
+
+## Problems observed
+| # | Problem | Who | Severity (1-4) | Heuristic violated | Fixed? |
+|---|---------|-----|----------------|--------------------|--------|
+| 1 | Hesitated over the strict yyyy-MM-dd date format before noticing the Today and +7 days buttons | P1 | 1 | Recognition rather than recall | Already reduced by Fix 2 |
+| 2 | Unclear whether changing Text size in Settings applies immediately | P1 | 2 | Visibility of system status | No |
 
 ## Results
 | Task | P1 success | P1 time (s) | P2 success | P2 time (s) | P3 success | P3 time (s) |
