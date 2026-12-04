@@ -59,6 +59,7 @@ public class MainFrame extends JFrame {
     private final JComboBox<StatusFilter> statusBox = new JComboBox<>(StatusFilter.values());
     private final JComboBox<Object> priorityBox = new JComboBox<>();
     private final JLabel statusBar = new JLabel(" ");
+    private String baseStatus = " ";
 
     private Action addAction, editAction, deleteAction, toggleAction, reportAction,
             settingsAction, exportAction, exitAction, findAction, aboutAction;
@@ -282,11 +283,11 @@ public class MainFrame extends JFrame {
         tableModel.setTasks(shown);
         int active = controller.stats().active;
         if (controller.totalCount() == 0) {
-            statusBar.setText("No tasks yet. Press Ctrl+N or click \"Add Task\" to create one.");
+            baseStatus = ("No tasks yet. Press Ctrl+N or click \"Add Task\" to create one.");
         } else if (shown.isEmpty()) {
-            statusBar.setText("No tasks match the current search/filter.");
+            baseStatus = ("No tasks match the current search/filter.");
         } else {
-            statusBar.setText("Showing " + shown.size() + " of " + controller.totalCount()
+            baseStatus = ("Showing " + shown.size() + " of " + controller.totalCount()
                     + " tasks  |  " + active + " active");
         }
         updateActions();
@@ -297,6 +298,9 @@ public class MainFrame extends JFrame {
         editAction.setEnabled(hasSelection);
         deleteAction.setEnabled(hasSelection);
         toggleAction.setEnabled(hasSelection);
+        String hint = (!hasSelection && tableModel.getRowCount() > 0)
+                ? "   |   Select a task in the list to edit, delete or mark it done." : "";
+        statusBar.setText(baseStatus + hint);
     }
 
     private Task selectedTask() {
