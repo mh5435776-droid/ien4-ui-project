@@ -73,8 +73,7 @@ See [docs/requirements.md](docs/requirements.md) for all 14 stories. Examples:
 - As a user, I want clear error messages next to the field, so that I know how to fix my input.
 
 ## Usability test summary
-TODO: write 3 to 4 sentences after you have run the test (participants, success rate, main problems, fixes).
-Details: [docs/usability-test.md](docs/usability-test.md).
+One external participant completed all 4 tasks (add a task, filter by priority, change settings, clear filters) in about 1 minute 55 seconds, including a short orientation. He hit only minor friction: a brief hesitation over the date format and uncertainty about whether the text size setting applies immediately. More test sessions are planned. Details: [docs/usability-test.md](docs/usability-test.md).
 
 ## Known issues
 - Due dates are typed as text (yyyy-MM-dd); there is no date picker.
