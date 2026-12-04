@@ -233,8 +233,13 @@ public class MainFrame extends JFrame {
                                                            boolean focus, int row, int col) {
                 Component c = super.getTableCellRendererComponent(t, v, sel, focus, row, col);
                 Task task = tableModel.getTask(t.convertRowIndexToModel(row));
+                c.setFont(t.getFont());
                 if (!sel) {
                     if (task.isDone()) c.setForeground(Color.GRAY);
+                    else if (col == 3) {
+                        c.setForeground(priorityColor(task.getPriority()));
+                        if (task.getPriority() == Priority.HIGH) c.setFont(t.getFont().deriveFont(Font.BOLD));
+                    }
                     else if (task.isOverdue() && col == 2) c.setForeground(new Color(0xB0, 0x00, 0x20));
                     else c.setForeground(t.getForeground());
                 }
@@ -263,6 +268,14 @@ public class MainFrame extends JFrame {
             }
             SwingUtilities.invokeLater(this::refresh); // let the checkbox editor finish first
         });
+    }
+
+    private static Color priorityColor(Priority p) {
+        switch (p) {
+            case HIGH: return new Color(0xB0, 0x00, 0x20);
+            case MEDIUM: return new Color(0xA8, 0x5F, 0x00);
+            default: return new Color(0x2E, 0x7D, 0x32);
+        }
     }
 
     private void applySettings() {
