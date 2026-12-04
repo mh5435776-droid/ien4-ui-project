@@ -1,7 +1,6 @@
 # Heuristic Evaluation (Nielsen's 10 Usability Heuristics)
 
-Self-assessment of the finished interface. Re-check this after the usability test and update it with anything the test participants found.
-
+Self-assessment of the finished interface against Nielsen's 10 usability heuristics.
 | # | Heuristic | How the app meets it | Remaining issue / idea |
 |---|-----------|----------------------|------------------------|
 | 1 | Visibility of system status | Status bar shows "Showing X of Y tasks, N active"; overdue tasks say "(overdue)"; completed tasks are greyed. | No "saved" confirmation (saving is automatic and silent). |
