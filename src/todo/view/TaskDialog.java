@@ -9,6 +9,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.KeyEvent;
+import java.time.LocalDate;
 import java.util.Map;
 
 import javax.swing.BorderFactory;
@@ -49,6 +50,7 @@ public class TaskDialog extends JDialog {
     private final JRadioButton lowRb = new JRadioButton("Low");
     private final JComboBox<String> categoryBox = new JComboBox<>(CATEGORIES);
     private final JCheckBox doneBox = new JCheckBox("Mark as completed");
+    private final JPanel duePanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
     private final JLabel titleErr = errorLabel();
     private final JLabel descErr = errorLabel();
     private final JLabel dueErr = errorLabel();
@@ -98,12 +100,22 @@ public class TaskDialog extends JDialog {
         clearErrorOnEdit(descArea.getDocument(), descErr);
         clearErrorOnEdit(dueField.getDocument(), dueErr);
 
+        JButton todayBtn = new JButton("Today");
+        todayBtn.setToolTipText("Set the due date to today");
+        todayBtn.addActionListener(e -> dueField.setText(LocalDate.now().toString()));
+        JButton weekBtn = new JButton("+7 days");
+        weekBtn.setToolTipText("Set the due date to one week from today");
+        weekBtn.addActionListener(e -> dueField.setText(LocalDate.now().plusDays(7).toString()));
+        duePanel.add(dueField);
+        duePanel.add(todayBtn);
+        duePanel.add(weekBtn);
+
         JPanel form = new JPanel(new GridBagLayout());
         form.setBorder(BorderFactory.createEmptyBorder(12, 12, 4, 12));
         int row = 0;
         addRow(form, row++, "Title *", 'T', titleField, titleErr, false);
         addRow(form, row++, "Description", 'D', new JScrollPane(descArea), descErr, true);
-        addRow(form, row++, "Due date (yyyy-MM-dd)", 'u', dueField, dueErr, false);
+        addRow(form, row++, "Due date (yyyy-MM-dd)", 'u', duePanel, dueErr, false);
         addRow(form, row++, "Priority", 'P', prioPanel, null, false);
         addRow(form, row++, "Category", 'C', categoryBox, null, false);
         addRow(form, row++, "", ' ', doneBox, null, false);
@@ -135,7 +147,7 @@ public class TaskDialog extends JDialog {
         JLabel l = new JLabel(label);
         if (mnemonic != ' ') {
             l.setDisplayedMnemonic(mnemonic);
-            l.setLabelFor(field instanceof JScrollPane ? descArea : field);
+            l.setLabelFor(field == duePanel ? dueField : (field instanceof JScrollPane ? descArea : field));
         }
         c.gridx = 0;
         c.weightx = 0;
